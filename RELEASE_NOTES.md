@@ -2,7 +2,7 @@
 
 The website skill now explains hostname-based preview indexing, exact migration redirects, custom 404 pages, protected-preview versus published versions, WordPress migration evidence and preservation of email/verification DNS records. Redirect guidance requires the connected backend to advertise hosting support; the new platform implementation must be deployed separately. Static Astro meta-refresh pages are not server redirects.
 
-Managed inquiry forms remain unavailable. The proposed v1 focuses on reliable email delivery and preview isolation, with spam controls deferred and no mandatory platform disclaimer. The skill does not promise a working endpoint, recipients or delivery. Actual account plugin update and deployed backend verification remain separate from package checks. No client content or DNS changes are bundled.
+Managed inquiry forms remain unavailable. The proposed v1 focuses on email delivery, internal recovery records and preview isolation, without a client-facing inbox or delivery-status UI, with spam controls deferred and no mandatory platform disclaimer. The skill does not promise a working endpoint, recipients or delivery. Actual account plugin update and deployed backend verification remain separate from package checks. No client content or DNS changes are bundled.
 
 # Blue Bridge Sites 0.8.0 candidate
 
