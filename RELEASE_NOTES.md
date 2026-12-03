@@ -1,3 +1,9 @@
+# Blue Bridge Sites 0.8.1 candidate
+
+The website skill now explains hostname-based preview indexing, exact migration redirects, custom 404 pages, protected-preview versus published versions, WordPress migration evidence and preservation of email/verification DNS records. Redirect guidance requires the connected backend to advertise hosting support; the new platform implementation must be deployed separately. Static Astro meta-refresh pages are not server redirects.
+
+Managed inquiry forms remain unavailable. The skill identifies the proposed contract and preview delivery boundary without promising a working endpoint, recipients or delivery. Actual account plugin update and deployed backend verification remain separate from package checks. No client content or DNS changes are bundled.
+
 # Blue Bridge Sites 0.8.0 candidate
 
 Authorized website editors can remove obsolete source files and static assets through hosted changesets or local workspace helper 0.8.0. A batch may contain up to 128 explicit deletions plus eight authored files. Deletions require the exact source revision and existing Git blob identity; stale files, links, protected instructions and configuration remain blocked. Prior source revisions and immutable releases are retained.

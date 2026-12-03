@@ -25,6 +25,37 @@ Read the site's guidance and relevant organization strategy, page source and sha
 
 Make the requested change with related files together. Preserve approved identity, unrelated work, contact paths, accessibility and claim-review requirements. Decisions should inform dependent changes; routine authorized edits do not need a new decision record. Do not invent claims or results.
 
+## Search visibility and migrations
+
+Keep deployable source ready for search: never add `noindex` robots meta tags or `Disallow: /` to hide a preview. Sites controls preview indexing at the hostname. Production keeps the site's own `robots.txt`; publication checks block source indexing restrictions when a production hostname is configured. Canonicals and sitemaps should use the approved production domain. Explain: “Your preview is kept out of search by Sites. Your website's search settings stay ready for launch.” Do not promise indexing or rankings. A noindex header does not make a public temporary URL private.
+
+Discover `get_capabilities().hosting` before relying on migration hosting support. Where `hosting.redirects.available` is true, author exact redirects in `public/_redirects`, one `from to status` per line. Local submissions need helper 0.8.1 or later; refresh the standalone helper outside the site folder while preserving the workspace and unsent edits. For example:
+
+```text
+/old-page /new-page/ 301
+/old-page/ /new-page/ 301
+/removed-page - 410
+```
+
+Limits: 200 rules and 64 KiB; statuses 301, 302, 307, 308 or 410. Use root-relative targets on this site. External HTTPS hosts need an operator-configured allowlist; website changesets cannot grant it. Wildcards, splats, placeholders, conditions and rewrites are unsupported. Duplicate sources and redirect cycles fail validation. Queries are preserved unless the target contains `?`; a trailing `?` clears the query. Redirects run before slash normalization, and chains resolve to one response. Declare both slash variants when needed. A static Astro `Astro.redirect()` or `redirects` configuration produces an HTML meta refresh with HTTP 200; it is not a server redirect on Sites. Do not use it for migration redirects.
+
+Include `src/pages/404.astro` so the build produces `404.html`. Sites serves it with HTTP 404 and noindex; missing paths must not redirect to the homepage. Match the registered URL policy to the site's Astro `trailingSlash` and `build.format`. With `trailingSlash: "always"`, `astro dev` can return 404 for no-slash URLs; check the hosted preview for edge normalization. The public temporary hostname shows the last approved publication. Test current draft work through the protected preview and confirm it matches the saved operation.
+
+For WordPress imports:
+
+- Read current Search Console page/query and indexing exports where connected or provided; use an established export helper if present. Record property, observation date, reporting range and access gaps. Never fabricate data or credentials.
+- Inspect old URLs using Search Console, sitemaps, internal links and available backlink evidence. Redirect indexed or linked URLs to relevant replacements, with explicit reasons for other redirects. Avoid blanket redirects to home.
+- Check redirect hops, queries, canonicals, sitemaps, missing-page status, mobile navigation and contact paths on the matching hosted build. Preserve the original-site comparison snapshot.
+- Keep email and verification DNS records unchanged: MX, SPF, DKIM, DMARC and `google-site-verification` TXT. Domain cutover needs the platform's documented hostname/SSL procedure and separate authorization.
+
+## Inquiry forms
+
+Discover `get_capabilities().forms.available`. When false or absent, Sites has no managed inquiry-delivery service. Preserve a clear preview-only explanation and existing approved contact alternatives. Do not add a working-looking form action or promise delivery to a client. Changing source cannot register a form, verify recipients or enable delivery.
+
+The planned contract, **unavailable until separately implemented and advertised**, uses a registered lowercase form ID and `<form method="post" action="/_sites/forms/contact" data-sites-form="contact">`. Fields are ordinary named inputs, with no uploads; the proposed limits are 30 fields, 5,000 characters each and 32 KiB total. Reserved `_hp`, signed `_ts`, `_next` and the Turnstile token are platform fields. Production requires server-validated Turnstile. Recipient addresses and secrets stay in Manage, never site source. Success uses a 303 to a validated local thank-you path, or JSON for `Accept: application/json`. Preview submissions must be marked preview and never reach client recipients. Once that service is active, explain: “Forms on the preview don't send to your client inbox. Once published, messages go to the verified recipient configured in Manage.” Name a recipient only when authorized configuration confirms it. Until then, explain that delivery is not enabled.
+
+Use the client's approved disclaimer near submission controls. For law firms, propose an attorney-client/confidentiality disclaimer for current client review; do not present proposed wording as legal approval.
+
 ## Save a draft and check its preview
 
 Call `apply_website_changeset` with `siteId`, `expectedCommit`, `expectedRevision`, a stable fresh `idempotencyKey`, a short `summary` and `changes: [{path, content, expectedSha256}]`. A replacement uses the complete prior file SHA256; a new file uses null and must be absent. Submit exact UTF-8 source, with no hidden rewriting. Maximum eight authored files, 256 KiB each and 512 KiB total content, plus up to 128 deletions. Only permitted text files under the registered `src/` and `public/` roots are writable. Still-image additions use the explicit image schema below. Arbitrary binary uploads, binary replacements, automatic renaming, dependencies/configuration, instructions and other sites are unsupported. Offer alternatives or record follow-up work without bypassing these bounds.
