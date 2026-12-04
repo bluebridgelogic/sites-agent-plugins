@@ -1,3 +1,9 @@
+# Blue Bridge Sites 0.9.0 candidate
+
+The website skill now ensures the local preview before visible work and on resume, and owns recovery when a preview stops loading. Helper 0.9.0 reuses healthy detached previews, installs missing or changed dependencies, retains a stable loopback URL and preserves unsent local edits. Browser panes attach by URL rather than owning the process. Agents inspect local logs and handle restart/stop operations; clients are not asked to run servers.
+
+Requires the separately deployed standalone helper 0.9.0. Helper lifecycle and package tests do not establish actual Claude Desktop Browser attachment or app-update acceptance. Optional reboot persistence and SessionStart context hooks are deferred. No client publication is bundled.
+
 # Blue Bridge Sites 0.8.1 candidate
 
 The website skill now explains hostname-based preview indexing, exact migration redirects, custom 404 pages, protected-preview versus published versions, WordPress migration evidence and preservation of email/verification DNS records. Redirect guidance requires the connected backend to advertise hosting support; the new platform implementation must be deployed separately. Static Astro meta-refresh pages are not server redirects.
