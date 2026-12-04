@@ -1,3 +1,9 @@
+# Blue Bridge Sites 0.11.0 candidate
+
+The website skill uses helper 0.10.0 to synchronize existing local site folders in place. Only changed files are transferred; local-only edits, dependencies and previews stay in place. Cached text baselines support non-overlapping Git merges, conflicts remain agent work, and interrupted application can resume or abort without discarding newer edits. Routine folder backups and full re-downloads are no longer the refresh path.
+
+Backward compatible: existing plugins, helper commands, schema-1 metadata and scoped workspace APIs remain supported. Older helpers can retain the previous workflow until updated; no forced update, fresh OAuth login or publication is introduced. Package checks do not establish actual Claude Desktop session acceptance.
+
 # Blue Bridge Sites 0.10.1 candidate
 
 Website agents can test forms through helper 0.9.1 at its returned localhost URL using the existing workspace session. Submissions are saved by the private preview intake service; expired connections report failure and can be renewed without losing edits. Direct Astro dev ports still have no form endpoint.
