@@ -1,3 +1,9 @@
+# Blue Bridge Sites 0.10.0 candidate
+
+The website skill uses the registered inquiry-form contract only when backend capability and site context confirm it. It documents native HTML/JSON responses, URL-encoded limits, required fields, preview delivery suppression and replacing old preview-only scripts. Standalone Astro previews do not implement the managed endpoint; verify form behavior on a matching managed preview.
+
+V1 delivers email with private operator recovery records. No client inbox/status UI, spam challenge, disclaimer, file upload, autoresponder or SMS is required. Operator registration, actual recipient verification, matching backend deployment and separate client publication remain necessary. Package checks do not establish real email delivery or actual app acceptance.
+
 # Blue Bridge Sites 0.9.0 candidate
 
 The website skill now ensures the local preview before visible work and on resume, and owns recovery when a preview stops loading. Helper 0.9.0 reuses healthy detached previews, installs missing or changed dependencies, retains a stable loopback URL and preserves unsent local edits. Browser panes attach by URL rather than owning the process. Agents inspect local logs and handle restart/stop operations; clients are not asked to run servers.

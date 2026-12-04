@@ -54,11 +54,27 @@ For WordPress imports:
 
 ## Inquiry forms
 
-Discover `get_capabilities().forms.available`. When false or absent, Sites has no managed inquiry-delivery service. Preserve a clear preview-only explanation and existing approved contact alternatives. Do not add a working-looking form action or promise delivery to a client. Changing source cannot register a form, verify recipients or enable delivery.
+Discover `get_capabilities().forms.available` and the authorized editing context's `site.forms`. Use only an enabled, registered form ID from `site.forms.forms`; a global capability alone does not mean a site's form is configured. If unavailable or absent, preserve the existing preview explanation and approved contact alternatives. Do not promise delivery or add a working-looking action until operator setup is confirmed. Website changesets cannot register forms or change recipients.
 
-The planned contract, **unavailable until separately implemented and advertised**, uses a registered lowercase form ID and `<form method="post" action="/_sites/forms/contact" data-sites-form="contact">`. Fields are ordinary named inputs, with no uploads; the proposed limits are 30 fields, 5,000 characters each and 32 KiB total. Names starting `_` are reserved for platform fields such as the optional `_next` return path. V1 uses an ordinary HTML form without requiring JavaScript or spam challenges. Turnstile, honeypots and signed timestamps are deferred unless an observed spam problem warrants them. Sites operators configure recipient addresses and secrets server-side, never in site source. V1 delivers inquiries by email and keeps private internal recovery records; it has no client-facing inbox or delivery-status UI. Success uses a 303 to a validated local thank-you path, or JSON for `Accept: application/json`. Preview submissions must be marked preview and never reach client recipients. Once that service is active, explain: “Forms on the preview don't send to your client inbox. Once published, messages go to the configured recipient.” Name a recipient only when authorized configuration confirms it. Until then, explain that delivery is not enabled.
+For an enabled registered form, author ordinary HTML:
 
-Sites does not require a disclaimer or consent checkbox to activate a form. Treat any client-requested disclaimer as ordinary website copy under the site's existing content guidance; do not add one automatically.
+```html
+<form method="post" action="/_sites/forms/contact" data-sites-form="contact">
+  <input name="name" required autocomplete="name">
+  <input name="phone" type="tel" autocomplete="tel">
+  <input name="email" type="email" autocomplete="email">
+  <textarea name="message" required></textarea>
+  <button type="submit">Send</button>
+</form>
+```
+
+Replace `contact` with the confirmed registered ID and match its required fields. Do not leave an old preview-only script intercepting submission or keep submit disabled without JavaScript. This endpoint works on managed Sites hosts; a standalone Astro development server does not implement it. Test submission behavior on the matching protected hosted preview or the platform's local stack, and verify that it reports preview mode rather than claiming local email delivery.
+
+V1 uses URL-encoded fields: 30 fields, 5,000 characters each and 32 KiB encoded body total. Names must be distinct and at most 100 characters; names starting `_` are reserved. `_next` is an optional local return path; a configured thank-you path wins. HTML success receives 303; `Accept: application/json` returns `{ok:true,id}` or `{ok:false,errors}`. For inline fetch, encode fields with `URLSearchParams`, not multipart `FormData`. Do not claim success after a failed response. Files are unsupported. No Turnstile, honeypot, timestamp or disclaimer is required. Add spam controls only if later enabled for an observed need.
+
+Sites operators configure recipients and secrets server-side. The client receives email; private records support operator retries/recovery. There is no client-facing inbox or delivery-status UI. Protected/temporary preview submissions return success with `preview:true` in JSON and never send to client recipients. Explain: “Forms on the preview don't send to your client inbox. Once published, messages go to the configured recipient.” Name a recipient only when authorized current configuration confirms it; recipient addresses are not exposed by editing context. A ready preview or successful build does not establish real email delivery or authorize publication.
+
+Disclaimers and consent checkboxes are optional website copy under the site's existing guidance; do not add them automatically or make them a platform activation requirement.
 
 ## Save a draft and check its preview
 
