@@ -1,3 +1,9 @@
+# Blue Bridge Sites 0.10.1 candidate
+
+Website agents can test forms through helper 0.9.1 at its returned localhost URL using the existing workspace session. Submissions are saved by the private preview intake service; expired connections report failure and can be renewed without losing edits. Direct Astro dev ports still have no form endpoint.
+
+Configured internal email tests are saved and sent only to the private test recipient on all hosts, including production; ordinary previews do not send client mail. No recipients or secrets are included in this plugin. Requires the matching backend/helper rollout; package validation does not establish actual app acceptance or client form publication.
+
 # Blue Bridge Sites 0.10.0 candidate
 
 The website skill uses the registered inquiry-form contract only when backend capability and site context confirm it. It documents native HTML/JSON responses, URL-encoded limits, required fields, preview delivery suppression and replacing old preview-only scripts. Standalone Astro previews do not implement the managed endpoint; verify form behavior on a matching managed preview.
